@@ -1,4 +1,4 @@
-# magicpin AI Challenge Submission - Team Antigravity
+# magicpin AI Challenge Submission - Team Acceleration
 
 ## Approach
 Our approach leverages a strong, deterministic heuristic composition engine. We chose this architecture over a standard LLM-in-the-loop for the primary generation phase to guarantee high-performance against the 5-dimension scoring rubric (Specificity, Category Fit, Merchant Fit, Trigger Relevance, and Engagement Compulsion) while ensuring zero latency, zero hallucination, and perfect privacy (since no data leaves the environment).

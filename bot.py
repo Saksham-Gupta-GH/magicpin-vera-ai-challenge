@@ -136,8 +136,8 @@ async def healthz():
 @app.get("/v1/metadata")
 async def metadata():
     return {
-        "team_name": "Team Antigravity",
-        "team_members": ["Antigravity"],
+        "team_name": "Team Acceleration",
+        "team_members": ["Acceleration"],
         "model": "heuristic-engine-v1",
         "approach": "Deterministic heuristic mapping based on rubric",
         "contact_email": "saksham77779@gmail.com",
