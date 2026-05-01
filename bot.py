@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Any, Optional
 from fastapi import FastAPI
 from pydantic import BaseModel
+from reply_handler import handle_reply
 
 app = FastAPI()
 START = time.time()
@@ -569,12 +570,13 @@ class ReplyBody(BaseModel):
 async def reply(body: ReplyBody):
     conv = conversations.setdefault(body.conversation_id, [])
     conv.append({"from": body.from_role, "msg": body.message})
-
-    result = compose_reply(
+    return handle_reply(
         conv_id=body.conversation_id,
         merchant_id=body.merchant_id,
         customer_id=body.customer_id,
         message=body.message,
         turn=body.turn_number,
+        contexts=contexts,
+        conversations=conversations,
+        conv_meta=conv_meta,
     )
-    return result
